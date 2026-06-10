@@ -1,26 +1,69 @@
 @import "tailwindcss";
 
+@theme {
+  /* Palette (from arqos.framer.ai recon) */
+  --color-ink: #000000;
+  --color-paper: #ffffff;
+  --color-cream: #f1ede9;
+  --color-surface: #1a1a1a;
+  --color-accent: #ff5700;
+  --color-muted: #b0b0b0;
+  --color-faint: #5c5c5c;
+  --color-mist: #f2f2f2;
+
+  /* Type (wired to next/font CSS variables set on <html>) */
+  --font-sans: var(--font-switzer), system-ui, -apple-system, sans-serif;
+  --font-display: var(--font-bdo), var(--font-switzer), sans-serif;
+}
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  color-scheme: dark;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  background-color: var(--color-ink);
+  color: var(--color-paper);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  margin: 0;
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+}
+
+/* Lenis smooth scroll */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+/* Traveling border-light (menu button) */
+@keyframes spin-center {
+  from {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+  to {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+}
+
+/* Infinite auto-scroll marquee (two identical halves → seamless at -50%) */
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
 }

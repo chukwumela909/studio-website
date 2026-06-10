@@ -23,6 +23,9 @@
 # misc
 .DS_Store
 *.pem
+/.claude/
+/reference/
+/tmp-fonts/
 
 # debug
 npm-debug.log*
